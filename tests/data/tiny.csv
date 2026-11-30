@@ -1,0 +1,7 @@
+# tool=div_latency version=1
+# timer=cntvct timer_hz=54000000 why_not_perf=hand-written-fixture
+group,op,num,den,quotient,rep,iters,ticks_chain,ticks_base,ticks_per_op
+sweep_num,udiv_w,8320,3329,2,0,100,1500,300,12.000000
+sweep_num,udiv_w,8320,3329,2,1,100,1400,300,11.000000
+sweep_num,udiv_w,1664,3329,0,0,100,800,300,5.000000
+sweep_num,udiv_w,1664,3329,0,1,100,900,300,6.000000

@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build trees
+build/
+
+# Editors
+.vs/
+.vscode/
+*.swp
+
+# Pi side: the archive comes back on a USB stick and is unpacked at the root
+.venv-pi/
+results_pi_*.tar.gz
+*.tar.gz
+results/pi-quick/

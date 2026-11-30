@@ -1,0 +1,4 @@
+# Versions I run the analysis and the tests with on the PC.
+numpy==2.5.4
+matplotlib==3.11.2
+pytest==9.2.0

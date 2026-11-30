@@ -1,0 +1,4 @@
+# Scripts and sources run on the Pi: keep LF everywhere, even through
+# git archive on a Windows machine with core.autocrlf.
+* text=auto eol=lf
+*.png binary
