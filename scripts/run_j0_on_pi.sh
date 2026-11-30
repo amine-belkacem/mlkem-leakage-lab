@@ -70,6 +70,7 @@ make -s -C bench clean
 make -s -C bench
 make -s -C bench disasm
 cp build/bench/div_latency.disasm.txt "$out/"
+bash scripts/check_chains.sh "$out/div_latency.disasm.txt" | tee "$out/chains_check.txt"
 ./build/bench/div_latency --self-test | tee "$out/self_test.txt"
 ./build/bench/div_latency --dit-probe | tee "$out/dit_probe.txt"
 

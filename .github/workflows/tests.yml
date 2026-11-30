@@ -52,12 +52,8 @@ jobs:
       - run: make -C bench CC=aarch64-linux-gnu-gcc ARCH_FLAGS="-mcpu=cortex-a76 -static"
       - name: Each chain body is the division followed by lsr and add, nothing else
         run: |
-          aarch64-linux-gnu-objdump -d --no-show-raw-insn build/bench/div_latency \
-            | grep -E -A2 '\s(udiv|sdiv)\s' > build/chains.txt
-          cat build/chains.txt
-          grep -qE '\sudiv\s+w' build/chains.txt
-          grep -qE '\ssdiv\s+w' build/chains.txt
-          grep -qE '\sudiv\s+x' build/chains.txt
+          aarch64-linux-gnu-objdump -d --no-show-raw-insn build/bench/div_latency > build/div_latency.disasm.txt
+          bash scripts/check_chains.sh build/div_latency.disasm.txt
       - run: qemu-aarch64-static ./build/bench/div_latency --self-test
       - run: qemu-aarch64-static ./build/bench/div_latency --dit-probe
       - name: Smoke run under QEMU, then validate it
@@ -71,5 +67,5 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: bash -n scripts/pi_check.sh && bash -n scripts/run_j0_on_pi.sh
+      - run: for f in scripts/*.sh; do bash -n "$f"; done
       - run: shellcheck scripts/*.sh

@@ -15,10 +15,10 @@ $(BUILD)/div_latency: div_latency.c timer.c timer.h | $(BUILD)
 $(BUILD):
 	mkdir -p $(BUILD)
 
-# Disassembly of the chains, to check by eye that each loop body is exactly
-# udiv/sdiv + lsr + add and that the compiler added nothing to the chain.
+# Full disassembly; scripts/check_chains.sh then checks that each chain body
+# is exactly udiv/sdiv + lsr + add.
 disasm: $(BUILD)/div_latency
-	objdump -d --no-show-raw-insn $< | grep -E -A3 '(udiv|sdiv)' > $(BUILD)/div_latency.disasm.txt
+	objdump -d --no-show-raw-insn $< > $(BUILD)/div_latency.disasm.txt
 
 clean:
 	rm -rf $(BUILD)
